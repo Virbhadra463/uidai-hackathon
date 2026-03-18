@@ -1,7 +1,7 @@
 # Comprehensive Aadhaar Data Analysis  
 **Demographic • Enrolment • Biometric Updates**
 
-## 📌 Project Overview
+## Project Overview
 This project performs an end-to-end analytical study of **Aadhaar enrolment, demographic updates, and biometric updates** data to uncover patterns, trends, service gaps, and actionable insights.
 
 The analysis focuses on:
@@ -15,10 +15,10 @@ This project is designed for **policy insights, system optimization, and decisio
 
 ---
 
-## 🗂️ Datasets Used
+## Datasets Used
 The analysis uses CSV files provided by UIDAI.
 
-### 1️⃣ Demographic Updates
+### 1. Demographic Updates
 **Columns**
 - `date`
 - `state`
@@ -27,7 +27,7 @@ The analysis uses CSV files provided by UIDAI.
 - `demo_age_5_17`
 - `demo_age_17_`
 
-### 2️⃣ Enrolment Data
+### 2. Enrolment Data
 **Columns**
 - `date`
 - `state`
@@ -37,7 +37,7 @@ The analysis uses CSV files provided by UIDAI.
 - `age_5_17`
 - `age_18_greater`
 
-### 3️⃣ Biometric Updates
+### 3. Biometric Updates
 **Columns**
 - `date`
 - `state`
@@ -48,15 +48,17 @@ The analysis uses CSV files provided by UIDAI.
 
 ---
 
-## 📁 Expected Folder Structure
+## Expected Folder Structure
 ```
 
 project-root/
 │
 ├── data/
 │   ├── api_data_aadhar_enrolment/
-│   │   ├── api_data_aadhar_demographic_*.csv
 │   │   └── api_data_aadhar_enrolment_*.csv
+│   │
+│   │── api_data_aadhar_demographic/
+│   │   └── api_data_aadhar_demographic_*.csv
 │   │
 │   └── api_data_aadhar_biometric/
 │       └── api_data_aadhar_biometric_*.csv
@@ -68,20 +70,20 @@ project-root/
 ````
 
 ---
-⚙️ Installation
+## Installation
 
-1️. Clone the repository
+1. Clone the repository
 bash
 git clone https://github.com/your-username/your-repo-name.git
 cd your-repo-name
 
-2️. Create a virtual environment (recommended)
+2. Create a virtual environment (recommended)
 
 python -m venv venv
 source venv/bin/activate   # Linux / Mac
 venv\Scripts\activate      # Windows
 
-3️. Install dependencies
+3. Install dependencies
 
 pip install -r requirements.txt
 
@@ -115,7 +117,7 @@ Author:-
 
 Vir Bhadra
 IT Engineering Student
-India 🇮🇳
+India
 
 License:-
 This project is for **educational and analytical purposes only**.
