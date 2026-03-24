@@ -8,6 +8,17 @@ import glob
 import os
 warnings.filterwarnings('ignore')
 
+# Base directory: folder where this script lives
+# Using this ensures CSV paths work correctly regardless of the
+# working directory from which the script is executed.
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+DATA_DIR = os.path.join(BASE_DIR, "data")
+
+# Dataset folder paths
+DEMO_FOLDER  = os.path.join(DATA_DIR, "api_data_aadhar_demographic")
+ENROL_FOLDER = os.path.join(DATA_DIR, "api_data_aadhar_enrolment")
+BIO_FOLDER   = os.path.join(DATA_DIR, "api_data_aadhar_biometric")
+
 # Set visualization style
 sns.set_style("whitegrid")
 plt.rcParams['figure.figsize'] = (16, 8)
@@ -77,21 +88,21 @@ def load_all_datasets():
     print("STEP 1: LOADING ALL DATASETS")
     print("="*80)
     
-    # Load demographic data
+    # Load demographic data  (api_data_aadhar_demographic/)
     demo_df = load_multiple_files(
-        "data/api_data_aadhar_enrolment/api_data_aadhar_demographic_*.csv",
+        os.path.join(DEMO_FOLDER, "api_data_aadhar_demographic_*.csv"),
         "Demographic Updates"
     )
-    
-    # Load enrolment data
+
+    # Load enrolment data  (api_data_aadhar_enrolment/)
     enrol_df = load_multiple_files(
-        "data/api_data_aadhar_enrolment/api_data_aadhar_enrolment_*.csv",
+        os.path.join(ENROL_FOLDER, "api_data_aadhar_enrolment_*.csv"),
         "Enrolments"
     )
-    
-    # Load biometric data
+
+    # Load biometric data  (api_data_aadhar_biometric/)
     bio_df = load_multiple_files(
-        "data/api_data_aadhar_biometric/api_data_aadhar_biometric_*.csv",
+        os.path.join(BIO_FOLDER, "api_data_aadhar_biometric_*.csv"),
         "Biometric Updates"
     )
     
